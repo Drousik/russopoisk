@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Детали — Руссопоиск</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div style="max-width:1100px;margin:28px auto;color:#fff;padding:12px">
+    <button onclick="history.back()" class="btn ghost">← Назад</button>
+    <h1 id="title" style="margin-top:12px">Загрузка...</h1>
+    <div id="meta" style="color:var(--muted);margin-top:6px"></div>
+    <div id="desc" style="margin-top:18px;color:#ddd;line-height:1.6"></div>
+  </div>
+
+<script>
+const raw = localStorage.getItem('currentFilm');
+if(!raw){ document.getElementById('title').textContent = 'Фильм не найден'; }
+else{
+  try{
+    const f = JSON.parse(raw);
+    const title = f.nameRu || f.nameEn || f.nameOriginal || 'Без названия';
+    const rating = f.ratingKinopoisk || f.rating || '—';
+    const year = f.year || '';
+    const desc = f.description || f.shortDescription || f.description || 'Описание отсутствует';
+    document.getElementById('title').textContent = title;
+    document.getElementById('meta').textContent = `⭐ ${rating} · ${year}`;
+    document.getElementById('desc').textContent = desc;
+  }catch(e){ console.error(e); document.getElementById('title').textContent = 'Ошибка'; }
+}
+</script>
+</body>
+</html>

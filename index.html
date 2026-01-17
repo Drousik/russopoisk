@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Руссопоиск — поиск фильмов и аниме</title>
+
+  <!-- font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- favicon (svg data url) -->
+  <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect rx='12' width='64' height='64' fill='%230b0b0b'/><path d='M22 20h12c7 0 10 4 10 8 0 4-2 7-5 8l6 9h-7l-5-8h-4v8h-6V20z' fill='%23ff6a00'/></svg>">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">
+          <!-- SVG logo -->
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff6a00"/><stop offset="1" stop-color="#ff9440"/></linearGradient></defs>
+            <rect x="2" y="2" width="60" height="60" rx="12" fill="#0b0b0b" stroke="rgba(255,255,255,0.03)"/>
+            <path d="M18 22h12c7 0 10 4 10 8 0 4-2 7-5 8l6 9h-7l-5-8h-4v8h-6V22z" fill="url(#g)"/>
+          </svg>
+        </div>
+        <div>
+          <div class="title">Руссо<span class="accent">поиск</span></div>
+          <div class="subtitle">Поиск фильмов, сериалов и аниме</div>
+        </div>
+      </div>
+
+      <div class="auth">
+        <button class="btn small" id="authBtn">Войти</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="panel">
+        <h1 class="hero-title">Найдите фильм, сериал или аниме</h1>
+        <p class="hero-lead">Ищите по названию, жанру, настроению или персонажам. Русская база с реальными постерами.</p>
+
+        <div class="search-row" role="search" aria-label="Поиск контента">
+          <div class="search">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <input id="mainSearch" placeholder="Наруто, Матрица, Интерстеллар..." aria-label="Введите запрос" autocomplete="off">
+            <button id="clearBtn" class="chip" title="Очистить" aria-label="Очистить">✕</button>
+          </div>
+          <button class="btn primary" id="searchBtn">Найти</button>
+        </div>
+
+        <div class="controls">
+          <label>Тип
+            <select id="typeFilter">
+              <option value="">Всё</option>
+              <option value="FILM">Фильм</option>
+              <option value="TV_SERIES">Сериал</option>
+              <option value="ANIME">Аниме</option>
+            </select>
+          </label>
+
+          <label>Рейтинг
+            <select id="ratingFilter">
+              <option value="">Любой</option>
+              <option value="7">7+</option>
+              <option value="8">8+</option>
+              <option value="9">9+</option>
+            </select>
+          </label>
+
+          <button id="topBtn" class="btn ghost">ТОП-250</button>
+        </div>
+      </section>
+
+      <section class="content">
+        <div class="results-header">
+          <h2>Результаты</h2>
+          <div id="count" class="muted">Введите запрос</div>
+        </div>
+
+        <div id="results" class="grid" aria-live="polite"></div>
+      </section>
+
+      <aside class="aside">
+        <div class="ai-card">
+          <div class="ai-title">🤖 AI-помощник</div>
+          <div id="aiChat" class="ai-chat">
+            <div class="ai-bot">Напишите, что хотите посмотреть (пример: «мрачное аниме про подростков»)</div>
+          </div>
+
+          <div class="ai-input">
+            <input id="aiInput" placeholder="Спроси ИИ: что посмотреть?" aria-label="Вопрос ИИ">
+            <button id="aiSend" class="btn primary">Спросить</button>
+          </div>
+          <div id="aiStatus" class="muted small"></div>
+        </div>
+
+        <div class="about">
+          <h4>О проекте</h4>
+          <p>Руссопоиск использует Kinopoisk API и нейросеть для рекомендаций. Проект учебный.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">© Руссопоиск — проект для колледжа</footer>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
+
